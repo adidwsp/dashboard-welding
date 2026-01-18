@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Test API Dashboard Welding</title>
+		<style>
+			body {
+				font-family: Arial, sans-serif;
+				margin: 20px;
+			}
+			.endpoint {
+				margin: 15px 0;
+				padding: 10px;
+				border: 1px solid #ddd;
+				border-radius: 5px;
+			}
+			button {
+				margin: 5px;
+				padding: 8px 15px;
+				background: #007bff;
+				color: white;
+				border: none;
+				border-radius: 3px;
+				cursor: pointer;
+			}
+			button:hover {
+				background: #0056b3;
+			}
+			pre {
+				background: #f8f9fa;
+				padding: 10px;
+				border: 1px solid #ddd;
+				border-radius: 3px;
+				overflow: auto;
+			}
+		</style>
+	</head>
+	<body>
+		<h1>Test API Dashboard Welding</h1>
+		<p>
+			Base URL:
+			<?php echo base_url(); ?>api/
+		</p>
+
+		<div class="endpoint">
+			<h3>1. Get All Lines</h3>
+			<button onclick="testApi('lines')">Test API</button>
+			<pre id="result-lines">Click button to test</pre>
+		</div>
+
+		<div class="endpoint">
+			<h3>2. Get Weekly Achievement (Week 49, 2025)</h3>
+			<button onclick="testApi('weekly-achievement?week=49&year=2025')">
+				Test API
+			</button>
+			<pre id="result-weekly">Click button to test</pre>
+		</div>
+
+		<div class="endpoint">
+			<h3>3. Get Monthly Achievement (December 2025)</h3>
+			<button onclick="testApi('monthly-achievement?month=12&year=2025')">
+				Test API
+			</button>
+			<pre id="result-monthly">Click button to test</pre>
+		</div>
+
+		<div class="endpoint">
+			<h3>4. Get All Parts</h3>
+			<button onclick="testApi('parts')">Test API</button>
+			<pre id="result-parts">Click button to test</pre>
+		</div>
+
+		<div class="endpoint">
+			<h3>5. Dashboard KPI</h3>
+			<button onclick="testApi('dashboard-kpi?week=49&year=2025')">
+				Test API
+			</button>
+			<pre id="result-kpi">Click button to test</pre>
+		</div>
+
+		<div class="endpoint">
+			<h3>6. Achievement Chart Data</h3>
+			<button onclick="testApi('achievement-chart?week=49&year=2025')">
+				Test API
+			</button>
+			<pre id="result-chart">Click button to test</pre>
+		</div>
+
+		<div class="endpoint">
+			<h3>7. Backlog Data</h3>
+			<button onclick="testApi('backlog?week=49&year=2025')">Test API</button>
+			<pre id="result-backlog">Click button to test</pre>
+		</div>
+
+		<script>
+			const baseUrl = "<?php echo base_url(); ?>api/";
+
+			async function testApi(endpoint) {
+				const responseId = "result-" + endpoint.split("?")[0];
+				const resultElement = document.getElementById(responseId);
+
+				try {
+					resultElement.innerHTML = "Loading...";
+					const response = await fetch(baseUrl + endpoint);
+					const data = await response.json();
+					resultElement.innerHTML = JSON.stringify(data, null, 2);
+				} catch (error) {
+					resultElement.innerHTML = "Error: " + error.message;
+				}
+			}
+
+			// Auto-test on load
+			window.onload = function () {
+				testApi("lines");
+			};
+		</script>
+	</body>
+</html>

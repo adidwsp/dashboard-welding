@@ -69,6 +69,8 @@ export default {
    * LIFECYCLE
    * ======================= */
   async created() {
+    console.log("STORE =", this.$store);
+    console.log("VUE =", this);
     try {
       await this.initializeApp();
     } catch (e) {

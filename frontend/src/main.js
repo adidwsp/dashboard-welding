@@ -1,6 +1,6 @@
 import Vue from "vue";
 import App from "./App.vue";
-import router from "./router/index.js";
+import router from "./router";
 import store from "./stores";
 import "./assets/main.css";
 import "bootstrap/dist/css/bootstrap.min.css";
@@ -79,7 +79,7 @@ Vue.prototype.$helpers = {
 };
 
 new Vue({
-  router,
   store,
+  router,
   render: (h) => h(App),
 }).$mount("#app");

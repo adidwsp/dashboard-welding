@@ -4,7 +4,7 @@ import axios from "axios";
 //   process.env.VUE_APP_API_URL ||
   // "http://localhost/dashboard-welding/backend/api";
 const API_BASE_URL =
-  "/";
+  "http://localhost/dashboard-welding/backend/api";
 
 const apiClient = axios.create({
   baseURL: API_BASE_URL,

@@ -81,6 +81,32 @@ class Welding_model extends CI_Model
         return $this->db->get()->result_array();
     }
 
+    // Ambil data produksi harian untuk line tertentu
+    // public function get_daily_productions($start_date, $end_date)
+    // {
+    //     $this->db->select('tanggal, shift, target_qty, actual_qty, downtime, 
+    //                       (actual_qty / target_qty * 100) as achievement_rate,
+    //                       operator_name');
+    //     $this->db->from('welding_productions');
+    //     $this->db->where('tanggal >=', $start_date);
+    //     $this->db->where('tanggal <=', $end_date);
+    //     $this->db->order_by('tanggal', 'ASC');
+    //     $this->db->order_by('FIELD(shift, "Shift 1", "Shift 2", "Shift 3")');
+    //     return $this->db->get()->result_array();
+    // }
+    public function get_daily_productions($start_date, $end_date)
+    {
+        $this->db->select('wp.*, wl.nama_line, wl.kode_line');
+        $this->db->from('welding_productions wp');
+        $this->db->join('welding_lines wl', 'wp.line_id = wl.id');
+        $this->db->where('wp.tanggal >=', $start_date);
+        $this->db->where('wp.tanggal <=', $end_date);
+        $this->db->order_by('wp.tanggal', 'DESC');
+        $this->db->order_by('wl.kode_line', 'ASC');
+        $this->db->order_by('FIELD(wp.shift, "Shift 1", "Shift 2")');
+        return $this->db->get()->result_array();
+    }
+
     // Ambil data achievement bulanan (Desember 2025)
     public function get_monthly_achievement($month, $year)
     {
@@ -139,6 +165,28 @@ class Welding_model extends CI_Model
             // Insert data baru
             return $this->db->insert('welding_productions', $data);
         }
+    }
+
+    // Update data produksi
+    public function update_production($id, $data)
+    {
+        $this->db->where('id', $id);
+        return $this->db->update('welding_productions', $data);
+    }
+
+    // Delete data produksi
+    public function delete_production($id)
+    {
+        $this->db->where('id', $id);
+        return $this->db->delete('welding_productions');
+    }
+
+    // Get production by ID (jika belum ada)
+    public function get_production_by_id($id)
+    {
+        $this->db->where('id', $id);
+        $query = $this->db->get('welding_productions');
+        return $query->row_array();
     }
 
     // Generate rekomendasi recovery otomatis

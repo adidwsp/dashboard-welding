@@ -16,12 +16,28 @@ dist-ssr
 /cypress/videos/
 /cypress/screenshots/
 
+# 👉 Custom Git ignores
+
 # Editor directories and files
-.vscode
+.vscode/*
 !.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/*.code-snippets
+!.vscode/tours
 .idea
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+.yarn
+
+# iconify dist files
+src/plugins/iconify/icons.css
+
+# Ignore MSW script
+public/mockServiceWorker.js
+
+# Env files
+.env*
+!.env.example

@@ -10,14 +10,24 @@ class Api extends CI_Controller
         $this->load->model('welding_model');
 
         // Enable CORS
-        header('Access-Control-Allow-Origin: *');
+        // header('Access-Control-Allow-Origin: *');
+        // header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
+        // header("Access-Control-Allow-Headers: Content-Type, Content-Length, Accept-Encoding, Authorization");
+
+
+        header("Access-Control-Allow-Origin: http://localhost:5173");
         header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
-        header("Access-Control-Allow-Headers: Content-Type, Content-Length, Accept-Encoding, Authorization");
+        header("Access-Control-Allow-Headers: Content-Type, Authorization");
+
 
         // Handle preflight requests
+        // if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+        //     header("HTTP/1.1 200 OK");
+        //     exit();
+        // }
         if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
-            header("HTTP/1.1 200 OK");
-            exit();
+            http_response_code(200);
+            exit;
         }
     }
 
@@ -119,6 +129,65 @@ class Api extends CI_Controller
         } else {
             $this->_json_response([
                 'error' => 'Gagal menyimpan data produksi'
+            ], 500);
+        }
+    }
+
+    // API: Update data produksi
+    public function update_production($id)
+    {
+        // Get JSON input
+        $input = json_decode(file_get_contents('php://input'), true);
+
+        if (!$input) {
+            $this->_json_response(['error' => 'Invalid JSON data'], 400);
+            return;
+        }
+
+        // Prepare data
+        $data = [
+            'line_id' => isset($input['line_id']) ? (int)$input['line_id'] : null,
+            'tanggal' => isset($input['tanggal']) ? $input['tanggal'] : null,
+            'shift' => isset($input['shift']) ? $input['shift'] : null,
+            'target_qty' => isset($input['target_qty']) ? (int)$input['target_qty'] : null,
+            'actual_qty' => isset($input['actual_qty']) ? (int)$input['actual_qty'] : null,
+            'downtime' => isset($input['downtime']) ? (float)$input['downtime'] : null,
+            'operator_name' => isset($input['operator_name']) ? $input['operator_name'] : null
+        ];
+
+        // Filter out null values
+        $data = array_filter($data, function ($value) {
+            return $value !== null;
+        });
+
+        // Update to database
+        $result = $this->welding_model->update_production($id, $data);
+
+        if ($result) {
+            $this->_json_response([
+                'success' => true,
+                'message' => 'Data produksi berhasil diupdate'
+            ]);
+        } else {
+            $this->_json_response([
+                'error' => 'Gagal mengupdate data produksi'
+            ], 500);
+        }
+    }
+
+    // API: Hapus data produksi
+    public function delete_production($id)
+    {
+        $result = $this->welding_model->delete_production($id);
+
+        if ($result) {
+            $this->_json_response([
+                'success' => true,
+                'message' => 'Data produksi berhasil dihapus'
+            ]);
+        } else {
+            $this->_json_response([
+                'error' => 'Gagal menghapus data produksi'
             ], 500);
         }
     }

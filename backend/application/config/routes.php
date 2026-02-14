@@ -66,6 +66,9 @@ $route['api/daily-production'] = 'api/daily_production';
 $route['api/daily-production/(:num)'] = 'api/daily_production/$1';
 $route['api/achievement-chart'] = 'api/achievement_chart';
 $route['api/backlog'] = 'api/backlog';
+// Tambahkan route baru untuk update dan delete
+$route['api/update-production/(:num)'] = 'api/update_production/$1';
+$route['api/delete-production/(:num)'] = 'api/delete_production/$1';
 
 // Test Routes
 $route['api/test'] = 'api/test';

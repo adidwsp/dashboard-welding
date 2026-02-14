@@ -1,32 +1,35 @@
-# Dashboard Achievement Produksi Welding
+# vue
 
-Dashboard untuk monitoring achievement produksi welding di PT Mekar Armada Jaya.
+This template should help get you started developing with Vue 3 in Vite.
 
-## Teknologi
+## Recommended IDE Setup
 
-- Vue.js 2.6.14
-- Vue Router 3
-- Vuex 3
-- Bootstrap 5
-- Chart.js 3
-- Axios
+[VS Code](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=johnsoncodehk.volar) (and disable Vetur).
 
-## Fitur
+## Type Support for `.vue` Imports in TS
 
-1. Dashboard monitoring achievement real-time
-2. Input data produksi harian
-3. Laporan produksi bulanan
-4. Analisis trend achievement
-5. Master data part number
-6. Rekomendasi recovery otomatis
-7. Export data dan chart
-8. Responsive design
+Since TypeScript cannot handle type information for `.vue` imports, they are shimmed to be a generic Vue component type by default. In most cases this is fine if you don't really care about component prop types outside of templates.
 
-## Instalasi
+However, if you wish to get actual prop types in `.vue` imports (for example to get props validation when using manual `h(...)` calls), you can run `Volar: Switch TS Plugin on/off` from VS Code command palette.
 
-### 1. Clone Repository
+## Customize configuration
 
-```bash
-git clone [repository-url]
-cd dashboard-welding-vue
+See [Vite Configuration Reference](https://vitejs.dev/config/).
+
+## Project Setup
+
+```sh
+npm install
+```
+
+### Compile and Hot-Reload for Development
+
+```sh
+npm run dev
+```
+
+### Type-Check, Compile and Minify for Production
+
+```sh
+npm run build
 ```
